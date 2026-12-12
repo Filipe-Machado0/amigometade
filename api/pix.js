@@ -51,6 +51,9 @@ module.exports = async (req, res) => {
     });
   } catch (e) {
     console.error('Erro ao gerar Pix', e.status, e.data || e.message);
+    if (e.status === 400 || e.status === 422) {
+      return res.status(400).json({ error: 'Não conseguimos gerar o Pix com esses dados. Confira nome completo e CPF (precisam ser do titular) e tente de novo.' });
+    }
     return res.status(502).json({ error: 'Não conseguimos gerar o Pix agora. Tente de novo em instantes.' });
   }
 };

@@ -20,6 +20,8 @@
 | `PDF_URL_COMPLETO` | Link do arquivo (ou pasta) do kit Completo |
 | `RESEND_API_KEY` | Chave do Resend (resend.com, plano grátis) |
 | `EMAIL_FROM` | Remetente, ex.: `Cara Metade <kit@seudominio.com.br>` (domínio verificado no Resend) |
+| `PARADISE_PRODUCT_HASH_BASICO` | (opcional) hash do produto Básico cadastrado na Paradise |
+| `PARADISE_PRODUCT_HASH_COMPLETO` | (opcional) hash do produto Completo cadastrado na Paradise |
 | `META_PIXEL_ID` | ID do pixel (opcional, para o Purchase via CAPI) |
 | `META_CAPI_TOKEN` | Token da API de Conversões (opcional) |
 

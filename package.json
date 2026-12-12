@@ -1,0 +1,5 @@
+{
+  "name": "checkout-cara-metade",
+  "private": true,
+  "engines": { "node": ">=18" }
+}

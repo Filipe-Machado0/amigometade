@@ -91,8 +91,8 @@ if (!/^SEU_/.test(window.PIXEL_ID)) {
 
 <script>
 const PLANS = {
-  completo: { name: 'Confra Completa', desc: 'Cartas + roteiros de revelação + bingo + 10 dinâmicas', cents: 2790 },
-  basico: { name: 'Kit Básico', desc: 'Cartas do amigo secreto (firma + família)', cents: 1490 }
+  completo: { name: 'Confra Completa', desc: 'Cartas + roteiros de revelação + bingo + 10 dinâmicas', cents: 1490 },
+  basico: { name: 'Kit Básico', desc: 'Cartas do amigo secreto (firma + família)', cents: 990 }
 };
 const qs = new URLSearchParams(location.search);
 let plan = PLANS[qs.get('plano')] ? qs.get('plano') : 'completo';
@@ -102,7 +102,7 @@ const $ = (id) => document.getElementById(id);
 function renderPlan() {
   const p = PLANS[plan];
   $('pname').textContent = p.name; $('pdesc').textContent = p.desc; $('pprice').textContent = brl(p.cents);
-  $('pswitch').textContent = plan === 'completo' ? 'Prefiro só o Básico (R$ 14,90)' : 'Quero a Confra Completa com os bônus (R$ 27,90)';
+  $('pswitch').textContent = plan === 'completo' ? 'Prefiro só o Básico (R$ 9,90)' : 'Quero a Confra Completa com os bônus (R$ 14,90)';
 }
 $('pswitch').onclick = (e) => { e.preventDefault(); plan = plan === 'completo' ? 'basico' : 'completo'; renderPlan(); };
 renderPlan();

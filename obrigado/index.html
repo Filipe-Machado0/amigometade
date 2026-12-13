@@ -50,7 +50,7 @@ if (m) {
   let sent = false;
   try { sent = localStorage.getItem(key) === '1'; } catch (_) {}
   if (!sent) {
-    fbq('track', 'Purchase', { currency: 'BRL', value: m[1] === 'C' ? 27.90 : 14.90 }, { eventID: ref });
+    fbq('track', 'Purchase', { currency: 'BRL', value: m[1] === 'C' ? 14.90 : 9.90 }, { eventID: ref });
     try { localStorage.setItem(key, '1'); } catch (_) {}
   }
 }

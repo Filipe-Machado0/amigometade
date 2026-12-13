@@ -1,5 +1,5 @@
 // GET /api/download?ref=...&sig=...  → confere assinatura + pagamento e manda pro PDF
-const { planFromRef, validSig, getByReference } = require('../lib/paradise');
+const { planFromRef, validSig, getTx } = require('../lib/paradise');
 
 module.exports = async (req, res) => {
   const ref = String(req.query.ref || '');
@@ -7,7 +7,7 @@ module.exports = async (req, res) => {
   if (!plan || !validSig(ref, req.query.sig)) return res.status(403).send('Link inválido.');
 
   try {
-    const tx = await getByReference(ref);
+    const tx = await getTx(ref);
     if (!tx || tx.status !== 'approved') return res.status(403).send('Pagamento ainda não confirmado.');
   } catch (e) {
     console.error('Erro ao validar download', e.status, e.data || e.message);

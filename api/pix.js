@@ -1,5 +1,5 @@
 // POST /api/pix  → gera a cobrança Pix na Paradise
-const { PLANS, newReference, createPix } = require('../lib/paradise');
+const { PLANS, makeRef, createPix } = require('../lib/paradise');
 
 const digits = (v) => String(v || '').replace(/\D/g, '');
 
@@ -29,19 +29,11 @@ module.exports = async (req, res) => {
   if (!validCPF(document)) return res.status(400).json({ error: 'CPF inválido' });
   if (phone.length < 10 || phone.length > 11) return res.status(400).json({ error: 'WhatsApp com DDD inválido' });
 
-  const t = body.tracking || {};
-  const tracking = {};
-  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'src', 'sck'].forEach((k) => {
-    if (t[k]) tracking[k] = String(t[k]).slice(0, 200);
-  });
-
-  const reference = newReference(plan);
-  const site = (process.env.SITE_URL || '').replace(/\/$/, '');
-  const postbackUrl = `${site}/api/webhook?token=${encodeURIComponent(process.env.WEBHOOK_TOKEN || '')}`;
 
   try {
-    const r = await createPix({ plan, reference, customer: { name, email, document, phone }, tracking, postbackUrl });
-    if (!r || !r.qr_code) throw new Error('Resposta sem QR Code');
+    const r = await createPix({ plan, customer: { name, email, document, phone } });
+    if (!r || !r.qr_code || r.transaction_id == null) throw Object.assign(new Error('Resposta sem QR Code'), { data: r });
+    const reference = makeRef(plan, String(r.transaction_id));
     return res.status(200).json({
       reference,
       amount: PLANS[plan].amount,

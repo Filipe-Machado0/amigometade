@@ -1,12 +1,12 @@
 // GET /api/status?ref=...  → a tela do checkout consulta aqui se o Pix foi pago
-const { planFromRef, getByReference, downloadUrl } = require('../lib/paradise');
+const { planFromRef, getTx, downloadUrl } = require('../lib/paradise');
 
 module.exports = async (req, res) => {
   const ref = String(req.query.ref || '');
   if (!planFromRef(ref)) return res.status(400).json({ error: 'Referência inválida' });
 
   try {
-    const tx = await getByReference(ref);
+    const tx = await getTx(ref);
     const status = tx ? tx.status : 'pending';
     res.setHeader('Cache-Control', 'no-store');
     if (status === 'approved') {

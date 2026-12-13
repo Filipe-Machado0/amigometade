@@ -2,7 +2,7 @@
 // A doc da Paradise não traz assinatura no webhook, então:
 // 1) exigimos um token secreto na URL; 2) reconsultamos a transação na API antes de entregar.
 const crypto = require('crypto');
-const { PLANS, planFromRef, getByReference, downloadUrl } = require('../lib/paradise');
+const { PLANS, planFromHash, makeRef, getTx, downloadUrl } = require('../lib/paradise');
 
 function sha256(v) {
   return crypto.createHash('sha256').update(String(v || '').trim().toLowerCase()).digest('hex');
@@ -61,14 +61,14 @@ module.exports = async (req, res) => {
   if (!process.env.WEBHOOK_TOKEN || req.query.token !== process.env.WEBHOOK_TOKEN) return res.status(401).end();
 
   const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
-  const ref = body.external_id || body.store_reference;
-  const plan = planFromRef(ref);
-  if (!plan || body.status !== 'approved') return res.status(200).json({ ok: true });
+  const plan = planFromHash(body.product && body.product.hash);
+  if (!plan || body.status !== 'approved' || body.transaction_id == null) return res.status(200).json({ ok: true });
+  const ref = makeRef(plan, String(body.transaction_id));
 
   try {
     // Confirma direto na Paradise: só entrega se a API disser que está aprovado
     // e se o valor bater com o plano.
-    const tx = await getByReference(ref);
+    const tx = await getTx(ref);
     if (!tx || tx.status !== 'approved' || Number(tx.amount) !== PLANS[plan].amount) {
       console.warn('Webhook não confirmado na API', ref, tx && tx.status, tx && tx.amount);
       return res.status(200).json({ ok: true });
@@ -79,5 +79,5 @@ module.exports = async (req, res) => {
   } catch (e) {
     console.error('Erro no webhook', e.status, e.data || e.message);
   }
-  return res.status(200).json({ ok: true });
+  return res.status(200).json({ received: true });
 };

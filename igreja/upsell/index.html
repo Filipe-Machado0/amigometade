@@ -14,8 +14,9 @@ body{margin:0;background:#1B0F0A;font-family:Nunito,system-ui,sans-serif;color:#
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 .pulse{animation:pulse 1.6s ease-in-out infinite}
 @media (prefers-reduced-motion: reduce){.pulse{animation:none}}
-.bar{height:12px;border-radius:999px;background:#EAD8BC;overflow:hidden}
-.bar>div{height:100%;width:80%;background:#0E4D3A;border-radius:999px}
+.bar{height:12px;border-radius:999px;background:rgba(0,0,0,.28);overflow:hidden}
+.bar>div{height:100%;width:80%;background:#F7C531;border-radius:999px;animation:fill 1.2s ease-out}
+@keyframes fill{from{width:50%}to{width:80%}}
 .pg{width:100%;aspect-ratio:210/297;object-fit:cover;object-position:top;border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,.18);display:block;background:#fff}
 li{display:flex;gap:8px;align-items:flex-start}
 </style>
